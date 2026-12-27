@@ -7,7 +7,10 @@ import { CartDrawer } from './Cart'
 export function Layout() {
   const { t, lang, setLang, cart, setCartOpen } = useStore()
   const { pathname, search } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // Keep the braces: scrollTo() returns a Promise in recent browsers, and React would call it as a cleanup function.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   const links = [
     ['/shop', t.nav.shop],
